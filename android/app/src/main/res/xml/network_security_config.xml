@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Block all cleartext traffic -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Production API domain with certificate pinning -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">alrahuzdata.com.ng</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+        <!-- Uncomment and add actual SHA-256 pins before Play Store release -->
+        <!--
+        <pin-set expiration="2026-01-01">
+            <pin digest="SHA-256">REPLACE_WITH_ACTUAL_BASE64_PIN=</pin>
+            <pin digest="SHA-256">REPLACE_WITH_BACKUP_BASE64_PIN=</pin>
+        </pin-set>
+        -->
+    </domain-config>
+
+    <!-- Firebase domains -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">firebaseapp.com</domain>
+        <domain includeSubdomains="true">googleapis.com</domain>
+        <domain includeSubdomains="true">firebase.google.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Debug only - allow localhost for dev tools -->
+    <!-- Remove entirely in production builds -->
+</network-security-config>
